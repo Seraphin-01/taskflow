@@ -1,0 +1,17 @@
+# Fichiers temporaires
+*.tmp
+*.log
+
+# Dépendances
+node_modules/
+
+# Fichiers système Windows
+Thumbs.db
+Desktop.ini
+
+# Fichiers système macOS
+.DS_Store
+
+# Configuration locale personnelle
+.env
+.env.local
