@@ -8,6 +8,14 @@ const taskTitle = document.getElementById("taskTitle");
 const taskList = document.getElementById("taskList");
 
 // ==========================================
+// UTILITAIRE : Générer un identifiant unique
+// ==========================================
+
+function generateTaskId() {
+    return crypto.randomUUID();
+}
+
+// ==========================================
 // SAUVEGARDE : Enregistrer les tâches
 // ==========================================
 
@@ -20,8 +28,10 @@ function saveTasks() {
         const completed = li.querySelector("span").classList.contains("completed");
         // Construire un objet représentant la tâche
         return {
+            id: li.dataset.id,
             title: title,
-            completed: completed
+            completed: completed,
+            createdAt: li.dataset.createdAt
         };
     });
     // Transformer les données JavaScript en JSON
@@ -34,9 +44,12 @@ function saveTasks() {
 // FONCTION : Créer une tâche
 // ==========================================
 
-function createTask(title) {
+function createTask(title, completed = false, id = generateTaskId(), createdAt = new Date().toISOString()) {
     // Création de l'élément HTML de la tâche
     const li = document.createElement("li");
+    // Associer les informations à l'élement HTML
+    li.dataset.id = id;
+    li.dataset.createdAt = createdAt;
     // Création du texte de la tâche
     const span = document.createElement("span");
     span.textContent = title;
@@ -114,8 +127,15 @@ function createTask(title) {
         // Sauvegarder après la suppression
         saveTasks();
     })
-    // Au départ, la tâche n'est pas terminée
-    let isCompleted = false;
+
+    // Restaurer ou initialiser le statut de la tâche
+    let isCompleted = completed;
+
+    if (isCompleted) {
+        span.classList.add("completed");
+        statusButton.textContent = "Réactiver";
+    }
+
     // Evenement : changer le statut de la tâche
     statusButton.addEventListener("click", () => {
         isCompleted = !isCompleted;
@@ -156,12 +176,14 @@ function loadTasks() {
     // Parcourir toutes les tâches enregistrées
     tasks.forEach((task) => {
         // Créer une nouvelle tâche avec son titre
-        createTask(task.title);
+        createTask(
+            task.title,
+            task.completed,
+            task.id,
+            task.createdAt
+        );
         // Récupérer la dernière tâche ajoutée
         const li = taskList.lastElementChild;
-        //Récupérer son texte et son bouton de statut
-        const span = li.querySelector("span");
-        const statusButton = li.querySelector("button");
         // Restaurer son statut
         if(task.completed) {
             span.classList.add("completed");
