@@ -173,7 +173,7 @@ function loadTasks() {
     }
     
     // Transformer le JSON en tableau JavaScript
-    const tasks = JSON.parse(savedTasks);
+    const tasks = JS.parse(savedTasks);
 
     // Parcourir toutes les tâches enregistrées
     tasks.forEach((task) => {
