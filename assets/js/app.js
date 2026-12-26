@@ -171,24 +171,19 @@ function loadTasks() {
     if (!savedTasks) {
         return;
     }
+    
     // Transformer le JSON en tableau JavaScript
     const tasks = JSON.parse(savedTasks);
+
     // Parcourir toutes les tâches enregistrées
     tasks.forEach((task) => {
-        // Créer une nouvelle tâche avec son titre
+        // Créer la tâche et restaurer directement ses informations
         createTask(
             task.title,
             task.completed,
             task.id,
             task.createdAt
         );
-        // Récupérer la dernière tâche ajoutée
-        const li = taskList.lastElementChild;
-        // Restaurer son statut
-        if(task.completed) {
-            span.classList.add("completed");
-            statusButton.textContent = "Réactiver";
-        }
     });
 }
 
