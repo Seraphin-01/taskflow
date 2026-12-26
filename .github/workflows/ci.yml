@@ -1,0 +1,31 @@
+#Nom du workflow
+name: TaskFlow - CI
+
+# Déclencheurs du workflow
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+# Les tâches exécutées automatiquement
+jobs:
+  verify:
+    name: Vérification du projet
+    runs-on: ubuntu-latest
+
+    steps:
+      # Récupérer le code du dépôt
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      # Vérifier la présence des fichiers principaux
+      - name: Vériier les fichiers
+        run: |
+          test -f index.html
+          test -f assets/css/style.css
+          test -f assets/js/app.js
+
+          echo "Tous les fichiers principaux sont présents !"
